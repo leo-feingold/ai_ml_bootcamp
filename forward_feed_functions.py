@@ -6,29 +6,30 @@ def construct_hidden_layer(rng, img):
     hidden_layer_nodes = []
 
     for i in range(0, 16):
-        random_weights = rng.random(784)
-        random_bias = rng.random()
-        next_node = np.dot(img, random_weights) + random_bias
+        hidden_layer_weights = rng.random(784)
+        hidden_layer_bias = rng.random()
+        next_node = np.dot(img, hidden_layer_weights) + hidden_layer_bias
         next_node = np.maximum(0, next_node)
         hidden_layer_nodes.append(next_node)
 
-    return hidden_layer_nodes
+    return hidden_layer_nodes, hidden_layer_weights, hidden_layer_bias
 
 def construct_ouput_nodes(rng, hidden_layer_nodes):
     output_layer_nodes = []
 
     for i in range(0, 10):
-        random_weights = rng.random(16)
-        random_bias = rng.random()
-        output_node = np.dot(hidden_layer_nodes, random_weights) + random_bias
+        output_layer_weights = rng.random(16)
+        output_layer_bias = rng.random()
+        output_node = np.dot(hidden_layer_nodes, output_layer_weights) + output_layer_bias
 
         output_layer_nodes.append(output_node)
 
-    return output_layer_nodes
+    return output_layer_nodes, output_layer_weights, output_layer_bias
     
 def compute_probabilities(output_layer_nodes):
-        output_softmax = np.exp(output_layer_nodes - np.max(output_layer_nodes, axis=-1, keepdims=True))
-        return output_softmax
+    scores = np.asarray(output_layer_nodes)
+    exponentials = np.exp(scores)
+    return exponentials / np.sum(exponentials)
 
 
 def display_predicition(output_softmax, img):
@@ -43,10 +44,10 @@ def display_predicition(output_softmax, img):
 
 def main():
     X_train, X_test, y_train, y_test = load_data()
-    img = X_train[80]
-    rng = np.random.default_rng(seed = 42)
-    hidden_layer_nodes = construct_hidden_layer(rng, img)
-    output_layer_nodes = construct_ouput_nodes(rng, hidden_layer_nodes)
+    img = X_train[81]
+    rng = np.random.default_rng(seed = 41)
+    hidden_layer_nodes, hidden_layer_weights, hidden_layer_bias = construct_hidden_layer(rng, img)
+    output_layer_nodes, output_layer_weights, output_layer_bias = construct_ouput_nodes(rng, hidden_layer_nodes)
     output_softmax = compute_probabilities(output_layer_nodes)
     display_predicition(output_softmax, img)
 
