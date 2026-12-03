@@ -21,6 +21,8 @@ from backpropagation import (
 
 def main():
 
+    rng = np.random.default_rng(seed=42)
+
     # set hyperparameters
     learning_rate = 0.01
     num_epochs = 15
@@ -37,8 +39,9 @@ def main():
     for epoch in range(num_epochs):
 
         total_loss = 0
+        shuffled_indices = rng.permutation(num_training_images)
 
-        for img_index in range(len(X_train[:num_training_images])):
+        for img_index in shuffled_indices:
 
             img = X_train[img_index]
             true_label = y_train[img_index]
