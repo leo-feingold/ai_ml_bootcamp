@@ -1,6 +1,5 @@
 import numpy as np
 import matplotlib.pyplot as plt
-import random
 from load_data_prod import load_data
 from init_network import initialize_random_weights_and_bias
 from feedforward import (
@@ -33,7 +32,7 @@ def main():
     plt.ion()
     fig, axes = plt.subplots(2, 2, figsize=(8, 12), constrained_layout=True)
  
-    for learning_rate, ax in zip(learning_rates, axes):
+    for learning_rate, ax in zip(learning_rates, axes.flat):
 
         hidden_layer_components, output_layer_components = initialize_random_weights_and_bias()
         rng = np.random.default_rng(seed=42)
