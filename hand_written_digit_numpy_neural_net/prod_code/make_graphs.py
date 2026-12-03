@@ -30,7 +30,7 @@ def main():
     print(f"Hyperparameters:\nLearning Rates: {learning_rates}\nNumber of Epochs: {num_epochs}\nNumber of Training Images: {num_training_images}")
 
     plt.ion()
-    fig, axes = plt.subplots(2, 2, figsize=(8, 12), constrained_layout=True)
+    fig, axes = plt.subplots(2, 2, figsize=(10, 8), constrained_layout=True)
  
     for learning_rate, ax in zip(learning_rates, axes.flat):
 
